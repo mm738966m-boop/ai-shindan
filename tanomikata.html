@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の頼み方｜Claudeの使い方ガイド</title>
+<meta name="description" content="コピーして貼るだけの頼み方。押すたびに、次の1つが出てきます。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="今日の頼み方">
+<meta property="og:description" content="コピーして貼るだけの頼み方。押すたびに、次の1つが出てきます。">
+<meta property="og:image" content="https://go.fulfull.jp/ai-shindan/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0E7C86; --deep:#0A5A62; --ink:#1C3236; --ink2:#4A6468;
+  --soft:#EEF6F7; --line:#D5E4E6; --gold:#A87A1F; --goldfill:#D9A441; --goldbg:#FBF4E3;
+  --bg:#F7FBFB; --card:#fff;
+  --round:"BIZ UDPGothic","Hiragino Sans",sans-serif;
+  --head:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:linear-gradient(180deg,#E3F3F4 0,#F7FBFB 260px);color:var(--ink);font-family:var(--round);font-size:18px;line-height:1.85;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--head);line-height:1.4;color:var(--deep);font-weight:900}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 56px}
+.top{display:flex;align-items:center;gap:8px}
+.mini{width:52px;height:auto;margin:-6px -4px -6px -4px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);background:#fff;border:2px solid #E9C77A;border-radius:999px;padding:1px 12px;white-space:nowrap}
+.dots{display:flex;gap:5px;margin-left:auto}
+.nx{font:inherit;font-weight:700;font-size:15px;color:#3A2A06;background:#F3C866;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--goldfill);transform:scale(1.25)}
+.card{position:relative;margin-top:14px;background:var(--card);border-radius:28px;padding:22px 20px 22px;box-shadow:0 14px 34px rgba(14,124,134,.16);overflow:hidden}
+.card.flip{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{0%{opacity:0;transform:translateY(18px) scale(.96)}100%{opacity:1;transform:none}}
+.no{font-family:var(--head);font-weight:900;color:var(--gold);font-size:15px}
+.card h1{font-size:clamp(22px,6.2vw,30px);margin-top:2px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+
+.pain{margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.pain span{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--ink2);border-radius:999px;padding:1px 10px;margin-top:4px}
+.pain p{font-size:16px;color:var(--ink2)}
+/* 前と後 */
+.ba{margin-top:16px;display:grid;grid-template-columns:1fr 34px 1.25fr;align-items:stretch;gap:0}
+.ba .box{border-radius:18px;padding:12px 12px;font-size:14px;line-height:1.65}
+.ba .b{background:#F1F3F3;color:#5C6B6D;border:2px dashed #CBD5D6}
+.ba .a{background:var(--soft);border:2px solid var(--teal);color:var(--ink)}
+.ba .lab{display:block;font-weight:900;font-family:var(--head);font-size:13px;margin-bottom:4px}
+.ba .b .lab{color:#7A8A8C}.ba .a .lab{color:var(--teal)}
+.ba .arr{display:grid;place-items:center;color:var(--goldfill);font-size:24px;font-weight:900}
+.ba .a b{color:var(--deep)}
+@media (max-width:370px){.dots{display:none}.nx{margin-left:auto}}
+@media (max-width:480px){.ba{grid-template-columns:1fr}.ba .arr{transform:rotate(90deg);height:30px}}
+/* 頼み方 */
+.how{margin-top:18px}
+.how h2{font-size:18px}
+.prompt{margin-top:8px;white-space:pre-wrap;background:#FFFDF7;border:2px solid #E9C77A;border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.8}
+.prompt .fill{color:var(--gold);font-weight:700;background:var(--goldbg);border-radius:6px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;border-radius:999px;font:inherit;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer}
+.copy{background:var(--teal);color:#fff;box-shadow:0 6px 0 var(--deep)}
+.copy:active{transform:translateY(3px);box-shadow:0 3px 0 var(--deep)}
+.copy.done{background:var(--gold);box-shadow:0 6px 0 #7E5B14}
+.open{background:#fff;color:var(--deep);border:2px solid var(--teal)}
+.steps{margin-top:10px;font-size:15px;color:var(--ink2)}
+.note{margin-top:12px;font-size:14px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:8px 12px}
+.next{margin-top:18px;background:linear-gradient(135deg,#F3C866,#D9A441);color:#3A2A06;font-family:var(--head);font-size:20px;box-shadow:0 6px 0 #A87A1F}
+.next:active{transform:translateY(3px);box-shadow:0 3px 0 #A87A1F}
+.more{margin-top:22px;text-align:center;font-size:15px}
+.more a{color:var(--teal);font-weight:700}
+footer{margin-top:28px;font-size:13px;color:var(--ink2);text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <img class="mini" id="mini" src="img/mascot_point.webp" alt="">
+    <span class="tag">今日の頼み方</span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="nx" id="next2">次へ ▶</button>
+  </div>
+
+  <article class="card" id="card" aria-live="polite"></article>
+
+  <button class="btn next" id="next">次の頼み方を見る ▶</button>
+
+  <p class="more">もっとくわしく知りたい人は<br><a href="guides.html?ref=tanomikata">使い方ガイドの一覧</a></p>
+  <footer>fulfull が作った非公式のガイドです。AIの答えはまちがうことがあります。<br>名前・住所・カード番号などは貼らないでください。</footer>
+</main>
+
+<script>
+const P=[
+ {t:"冷蔵庫の中身から、|3日分の献立",pain:"夕方、冷蔵庫を開けて「何作ろう」で止まる。",robo:"mascot_point",
+  b:"にんじん・卵・鶏むね・残りごはん<br>（写真でもOK）",
+  a:"<b>月</b> 鶏むねの親子丼<br><b>火</b> にんじんしりしり<br><b>水</b> 卵チャーハン<br><b>買う物</b> 玉ねぎ・ねぎ",
+  p:"この材料で、3日分の夕食の案をください。\n足りない物だけ、買い物メモにしてください。\n\n【ここに冷蔵庫の写真を送るか、材料を書く。好き嫌いも書く】",
+  n:"アレルギーの有無は、自分で確かめてください。"},
+ {t:"言いにくいメールを、|角が立たない3案に",pain:"断る・お願いする・催促する。言い方で悩んで時間が過ぎる。",robo:"mascot_think",
+  b:"・誘いを断りたい<br>・でも関係は続けたい",
+  a:"<b>案1</b> やわらかく<br><b>案2</b> 理由を短く<br><b>案3</b> 次につなげる<br>→ 選んで直すだけ",
+  p:"角が立たない言い方で、短く、3案ください。\n\n【ここに、状況と自分の気持ちを箇条書きで。相手の名前は伏せる】",
+  n:"選んで、直して、送るのは自分です。"},
+ {t:"園・学校のおたよりを、|予定表に",pain:"プリントが毎日来る。提出日と持ち物の見落としが怖い。",robo:"mascot_point",
+  b:"文字だらけの<br>おたより（写真）",
+  a:"<b>16日</b> 体操服<br><b>18日</b> 面談の紙を出す<br><b>20日</b> お弁当",
+  p:"日付ごとに、やること・持ち物・提出物を表にしてください。\n\n【ここにプリントの写真を送る。子どもの名前は隠す】",
+  n:"大事な期限は、元のプリントでも確かめてください。"},
+ {t:"長いお知らせを、|「やること」だけに",pain:"町内会やマンションのお知らせ。長くて読むのがしんどい。",robo:"mascot_think",
+  b:"A4で2枚の<br>長いお知らせ",
+  a:"<b>やること</b> ベランダを片づける<br><b>期限</b> 来月10日まで<br><b>持ち物</b> なし",
+  p:"この文章を「やること」「期限」「持ち物」に分けてください。\n書いていないことは足さないでください。\n\n【ここにお知らせの文章を貼る。名前・住所は消す】",
+  n:"お金や契約が絡むものは、元の紙を自分で読みます。"},
+ {t:"旅行の計画を、|一緒に組む",pain:"行きたい場所はあるけれど、行程を組むのが面倒。",robo:"mascot_point",
+  b:"京都・2泊3日<br>歩くのは1日2時間<br>お寺と喫茶店",
+  a:"<b>案A</b> ゆっくり東山めぐり<br><b>案B</b> 朝早く出て嵐山<br>→ 時間つきの行程",
+  p:"旅行の行程の案を2つください。\n\n【ここに、行き先・日数・歩ける時間・好きなもの】",
+  n:"営業時間や料金は、公式のページで確かめてください。"},
+ {t:"問い合わせの返事を、|下書きに",pain:"LINEやメールの返事に、毎日時間を取られる。",robo:"mascot_think",
+  b:"「来週の土曜、<br>空いてますか？」",
+  a:"やわらかい返事の下書き<br>＋お店のルールどおり<br>→ 直して送るだけ",
+  p:"やわらかい返事の下書きをください。\n書いていないルールは足さないでください。\n\n【届いた文と、お店のルール（営業時間・料金など）を貼る。お客さまの名前は仮の呼び名に】",
+  n:"送るのは自分です。AIが送ることはありません。"},
+ {t:"寝る前のおはなしを、|一緒に作る",pain:"寝かしつけで、話のネタが尽きた。",robo:"mascot_point",
+  b:"5歳<br>電車とパンダが好き",
+  a:"3分で読める<br>パンダが電車に乗るお話<br>最後は「おやすみ」",
+  p:"3分で読めるおはなしを作ってください。最後は「おやすみ」で終わります。\n\n【ここに、子どもの年と好きなもの】",
+  n:"読み聞かせる前に、一度自分で読んでください。"}
+];
+const N=P.length, KEY="tanomi_i";
+const q=new URLSearchParams(location.search);
+let i;
+if(q.has("n")) i=((+q.get("n")-1)%N+N)%N;
+else { const s=localStorage.getItem(KEY); i=s===null?0:(+s+1)%N; }
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function draw(anim){
+  localStorage.setItem(KEY,i);
+  const x=P[i];
+  document.getElementById("mini").src=`img/${x.robo}.webp`;
+  document.getElementById("dots").innerHTML=P.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
+  const c=document.getElementById("card");
+  c.innerHTML=`
+  <div class="no">${N}つのうち ${i+1}つ目</div>
+  <h1>${x.t.split("|").map(w=>`<span style="display:inline-block">${w}</span>`).join("")}</h1>
+  <div class="pain"><span>こんなとき</span><p>${x.pain}</p></div>
+  <div class="ba">
+    <div class="box b"><span class="lab">貼るもの</span>${x.b}</div>
+    <div class="arr">▶</div>
+    <div class="box a"><span class="lab">返ってくる形</span>${x.a}</div>
+  </div>
+  <section class="how">
+    <h2>この1文をコピーして、Claudeに貼るだけ</h2>
+    <div class="prompt" id="pt">${esc(x.p).replace(/【[^】]*】/g,m=>`<span class="fill">${m}</span>`)}</div>
+    <button class="btn copy" id="cp">この頼み方をコピーする</button>
+    <a class="btn open" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a>
+    <p class="steps">【　】のところを、自分のことに書きかえて送ってください。</p>
+    <p class="note">${x.n}</p>
+  </section>`;
+  if(anim){c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");scrollTo({top:0,behavior:"smooth"})}
+  document.getElementById("cp").onclick=e=>{
+    const b=e.currentTarget;
+    const ok=()=>{b.textContent="コピーしました。Claudeに貼ってください";b.classList.add("done")};
+    (navigator.clipboard?navigator.clipboard.writeText(x.p):Promise.reject()).then(ok).catch(()=>{
+      const r=document.createRange();r.selectNodeContents(document.getElementById("pt"));const s=getSelection();s.removeAllRanges();s.addRange(r);
+      b.textContent="選んであります。長押しでコピーしてください"});
+    if(window.track)track("tanomi_copy",{item:String(i+1)});
+  };
+}
+draw(true);
+const go=()=>{i=(i+1)%N;draw(true);if(window.track)track("tanomi_next",{item:String(i+1)})};
+document.getElementById("next").onclick=go;document.getElementById("next2").onclick=go;
+</script>
+<script src="tracker.js" defer></script>
+</body>
+</html>
