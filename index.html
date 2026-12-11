@@ -524,7 +524,7 @@ function bookOrder(q5){
   const m={0:[3,4,1,8],1:[0,6,1,8],2:[1,2,6,8],3:[5,7,0,8],4:[0,6,7,8]};
   return m[q5]??[0,1,3,8];
 }
-const LINE_ADD={1:"",2:"",3:"",4:"",5:""};
+const LINE_ADD={1:"https://utage-system.com/line/open/8XL1nN6SNK6a",2:"https://utage-system.com/line/open/q4rPbLTRGzPj",3:"https://utage-system.com/line/open/vKRxCToHieO6",4:"https://utage-system.com/line/open/2NSMGECTDAR8",5:"https://utage-system.com/line/open/1uGJT5FNJxSb"};
 const LINE_MSG=t=>"https://line.me/R/oaMessage/@608luyff/?"+encodeURIComponent("AI診断 "+T[t].name);
 function result(){
   $("#bar").style.width="100%";
@@ -567,9 +567,9 @@ function result(){
   </div>
 
   <div class="soft stack" style="text-align:center">
-    <p><b>結果ごとの使い方ガイドの一覧と、新しい頼み方を、LINEでお届けします。</b><br>登録しなくても、結果はこの画面で見られます。</p>
-    <a class="btn main wide" href="${LINE_ADD[t]||"#"}" id="line" target="_blank" rel="noopener">LINEで友だち追加して、一覧を受け取る</a>
-    <p class="small">ボタンを押すとLINEが開きます。友だち追加のあと、届くメッセージから一覧を受け取れます。<br>タイプ名だけが記録されます。9問の答えは残りません。</p>
+    <p><b>あなたのタイプの結果カードと、今日すぐ試せる頼み方を、LINEでお届けします。</b><br>登録しなくても、結果はこの画面で見られます。</p>
+    <a class="btn main wide" href="${LINE_ADD[t]||"#"}" id="line" target="_blank" rel="noopener">LINEで友だち追加して、結果カードを受け取る</a>
+    <p class="small">ボタンを押すとLINEが開きます。友だち追加のあと、すぐに結果カードと頼み方が届きます。30日で6〜8通だけ。いつでも止められます。<br>タイプ名だけが記録されます。9問の答えは残りません。</p>
     ${LINE_ADD[t]?`<details class="small" style="margin-top:10px"><summary style="cursor:pointer">すでにLINEの友だちの方は、こちら</summary>
       <p style="margin-top:8px">すでに友だちの方は、友だち追加はいりません。<br>下のボタンを押すとLINEが開きます。<br>入力欄に文字が入っているので、そのまま「送信」を押してください。<br>送ったあと、続きのメッセージがこのトークに届きます。</p>
       <a class="btn sub" href="${LINE_MSG(t)}" id="line2">トークに送るだけです</a>
